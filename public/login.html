@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#171a1c">
+  <title>Sign In | Monish Cabs</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/auth.css">
+</head>
+<body>
+  <header class="auth-header">
+    <a class="brand" href="/">
+      <span class="brand-icon">M</span>
+      <span>MONISH <b>CABS</b></span>
+    </a>
+    <a class="back-link" href="/">← Back to Home</a>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card">
+      <p class="eyebrow">CUSTOMER ACCOUNT</p>
+      <h1>Welcome back</h1>
+      <p class="auth-sub">Sign in with your email or mobile number to book faster and track your rides.</p>
+
+      <form id="loginForm" class="auth-form">
+        <label>
+          Email or phone number
+          <input name="identifier" autocomplete="username" placeholder="you@example.com or 9876543210" required>
+        </label>
+        <label>
+          <span class="password-row">
+            <span>Password</span>
+            <a class="inline-link" href="/forgot-password">Forgot password?</a>
+          </span>
+          <input name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required minlength="6">
+        </label>
+        <button class="btn-submit" type="submit">Sign In →</button>
+        <p id="authMessage" class="auth-msg" aria-live="polite"></p>
+      </form>
+
+      <div class="auth-footer">
+        <span>New to Monish Cabs? <a href="/register">Create an account</a></span>
+        <span>Admin? <a href="/admin">Open Admin Portal</a></span>
+      </div>
+    </section>
+  </main>
+
+  <script src="/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#171a1c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="description" content="Book local, outstation and airport cab rides with Monish Cabs.">
+  <title>Monish Cabs | Your Ride, Your Way</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+  <div class="topline">
+    <span>RELIABLE RIDES. HONEST SERVICE.</span>
+    <span class="topline-right">
+      <span>Call: <a class="js-phone-link" href="tel:8610940470"><span
+            class="js-phone-text">8610940470</span></a></span>
+      <span class="topline-auth" id="toplineAuth"><a href="/login">Login</a> · <a href="/register">Register</a></span>
+    </span>
+  </div>
+
+  <header class="header">
+    <a class="brand" href="#home">
+      <span class="brand-icon">M</span>
+      <span><span class="js-brand-first">MONISH</span> <b class="js-brand-last">CABS</b><small>YOUR RIDE, YOUR
+          WAY</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <nav id="nav" aria-label="Primary">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#fleet">Our Fleet</a>
+      <a href="#booking">Book a Ride</a>
+      <a href="#track">Track Ride</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="/login" id="navLoginLink">Login</a>
+      <a href="/register" id="navRegisterLink">Register</a>
+    </nav>
+    <div class="header-actions">
+      <button class="header-install" id="installAppBtn" type="button" aria-label="Download Monish Cabs App">⬇
+        <span>Download App</span></button>
+      <a class="header-call js-phone-link" href="tel:8610940470" aria-label="Call Monish Cabs">☎ <span>Call
+          Now</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="pill"><i></i> YOUR JOURNEY STARTS HERE</div>
+        <h1>Go places.<br><em>We'll drive.</em></h1>
+        <p>Comfortable rides, dependable service and a smoother way to get where you need to be. Book your next trip
+          with Monish Cabs.</p>
+        <div class="hero-actions">
+          <a class="btn btn-yellow" href="#booking">Book your cab ↗</a>
+          <a class="plain-link" href="#services">Explore services</a>
+        </div>
+        <div class="hero-points">
+          <span>✓ Easy booking</span>
+          <span>✓ Friendly service</span>
+          <span>✓ Clear estimates</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="art-glow"></div>
+        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=85"
+          alt="Modern passenger car">
+        <div class="art-card">
+          <b>✦ &nbsp; Your trip, your time</b>
+          <small>Plan your ride in minutes</small>
+        </div>
+        <div class="art-number">01<small>EASY RIDES</small></div>
+      </div>
+    </section>
+
+    <section class="quick-book" id="booking">
+      <div class="quick-heading">
+        <span class="mini-icon">↗</span>
+        <div>
+          <h2>Book your ride</h2>
+          <p>Share your trip details and we'll get back to you.</p>
+        </div>
+      </div>
+
+      <form id="bookingForm" class="booking-form">
+        <label>
+          Your name
+          <input name="name" autocomplete="name" placeholder="Enter your name" required minlength="2">
+        </label>
+        <label>
+          Phone number
+          <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required
+            pattern="[0-9+\-\s]{8,18}">
+        </label>
+        <label>
+          Trip type
+          <select name="tripType" id="tripTypeSelect">
+            <option value="Local">Local</option>
+            <option value="Outstation">Outstation</option>
+            <option value="Airport">Airport</option>
+          </select>
+        </label>
+        <label>
+          Car category
+          <select name="carType" id="carTypeSelect">
+            <option value="Hatchback">Hatchback</option>
+            <option value="Sedan">Sedan</option>
+            <option value="SUV">SUV</option>
+          </select>
+        </label>
+        <label>
+          Pickup location
+          <input name="pickup" placeholder="Pickup point" required>
+        </label>
+        <label>
+          Drop location
+          <input name="dropoff" placeholder="Destination" required>
+        </label>
+        <label>
+          Travel date
+          <input name="travelDate" id="travelDate" type="date" required>
+        </label>
+        <label>
+          Pickup time
+          <input name="travelTime" id="travelTime" type="time" required>
+        </label>
+        <label>
+          Passengers
+          <select name="passengers">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+          </select>
+        </label>
+        <label>
+          Email (optional)
+          <input name="email" type="email" autocomplete="email" placeholder="you@example.com">
+        </label>
+        <label class="wide">
+          Additional details
+          <textarea name="notes" rows="2" placeholder="Luggage, return trip or other requests"></textarea>
+        </label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off">
+        <div class="fare-note wide">ⓘ &nbsp; Fare and vehicle availability will be confirmed by our team. No online
+          payment is collected.</div>
+        <button class="btn btn-yellow submit-btn" type="submit">Send booking request →</button>
+        <p class="form-message wide" id="bookingMessage" aria-live="polite"></p>
+      </form>
+
+      <div class="booking-receipt" id="bookingReceipt" hidden>
+        <div class="receipt-top">
+          <div>
+            <span class="receipt-badge">REQUEST RECEIVED</span>
+            <h3>Booking ID: <strong id="receiptId"></strong></h3>
+          </div>
+          <button type="button" class="receipt-copy" id="copyBookingId">Copy ID</button>
+        </div>
+        <p id="receiptSummary"></p>
+        <div class="receipt-actions">
+          <a class="btn btn-yellow js-phone-link" href="tel:8610940470">Call to confirm</a>
+          <a class="plain-dark-link" href="#track">Check booking status ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-top">
+        <div>
+          <p class="eyebrow">WHEREVER LIFE TAKES YOU</p>
+          <h2>Ride for every <em>reason.</em></h2>
+        </div>
+        <p>From quick city rides to long-distance journeys, choose a service that fits your plans.</p>
+      </div>
+      <div class="service-grid">
+        <article>
+          <span>⌂</span>
+          <h3>Local City Rides</h3>
+          <p>Everyday travel, shopping, appointments and city journeys made easier.</p>
+          <a href="#booking" data-trip="Local">Book local ride ↗</a>
+        </article>
+        <article>
+          <span>↗</span>
+          <h3>Outstation Trips</h3>
+          <p>Plan a comfortable ride for family visits, work travel and weekend getaways.</p>
+          <a href="#booking" data-trip="Outstation">Plan your trip ↗</a>
+        </article>
+        <article>
+          <span>✈</span>
+          <h3>Airport Transfers</h3>
+          <p>Arrange pickup or drop-off for your flight with a ride planned in advance.</p>
+          <a href="#booking" data-trip="Airport">Book airport ride ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="fleet-section" id="fleet">
+      <div class="section-top">
+        <div>
+          <p class="eyebrow">TRAVEL YOUR WAY</p>
+          <h2>Choose your <em>comfort.</em></h2>
+        </div>
+        <p>Vehicle categories are options. Final vehicle assignment depends on availability.</p>
+      </div>
+      <div class="fleet-grid">
+        <article class="fleet-card">
+          <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=80"
+            alt="Hatchback" loading="lazy">
+          <div>
+            <small>CITY FRIENDLY</small>
+            <h3>Hatchback</h3>
+            <p>Ideal for everyday city travel.</p>
+            <a href="#booking" data-car="Hatchback">Select category ↗</a>
+          </div>
+        </article>
+        <article class="fleet-card">
+          <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80"
+            alt="Sedan" loading="lazy">
+          <div>
+            <small>EXTRA COMFORT</small>
+            <h3>Sedan</h3>
+            <p>A comfortable choice for longer rides.</p>
+            <a href="#booking" data-car="Sedan">Select category ↗</a>
+          </div>
+        </article>
+        <article class="fleet-card">
+          <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80"
+            alt="SUV" loading="lazy">
+          <div>
+            <small>MORE SPACE</small>
+            <h3>SUV</h3>
+            <p>More room for passengers and luggage.</p>
+            <a href="#booking" data-car="SUV">Select category ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="track-section" id="track">
+      <div class="track-box">
+        <div>
+          <p class="eyebrow">ALREADY BOOKED?</p>
+          <h2>Check your <em>booking status.</em></h2>
+          <p class="track-copy">Enter your Booking ID and phone number to see whether your ride is New, Confirmed,
+            Completed, or Cancelled.</p>
+        </div>
+        <form id="trackForm" class="track-form">
+          <label>
+            Booking ID
+            <input name="id" id="trackId" placeholder="e.g. CAB-..." required>
+          </label>
+          <label>
+            Phone number
+            <input name="phone" id="trackPhone" type="tel" inputmode="tel" placeholder="Your mobile number" required>
+          </label>
+          <button class="btn btn-yellow" type="submit">Check status</button>
+        </form>
+        <p class="form-message" id="trackMessage" aria-live="polite"></p>
+        <div class="track-result" id="trackResult" hidden></div>
+        <div class="my-bookings" id="myBookingsBox" hidden>
+          <h3>Your recent bookings</h3>
+          <div class="my-bookings-list" id="myBookingsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="why-section" id="about">
+      <div class="why-copy">
+        <p class="eyebrow">THE MONISH CABS PROMISE</p>
+        <h2>A better ride<br>starts with <em>care.</em></h2>
+        <p>We're building a cab service around straightforward booking, courteous communication and dependable journeys.
+          Tell us where you need to go, and we'll help plan the ride.</p>
+        <a class="btn btn-yellow" href="#booking">Plan a journey ↗</a>
+      </div>
+      <div class="why-list">
+        <div><b>01</b><span><strong>Simple booking</strong><small>Send your trip details through one easy
+              form.</small></span></div>
+        <div><b>02</b><span><strong>Personal confirmation</strong><small>Our team will contact you to confirm your
+              trip.</small></span></div>
+        <div><b>03</b><span><strong>Clear communication</strong><small>Discuss vehicle availability and final fare
+              before travel.</small></span></div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="contact-info">
+        <p class="eyebrow">NEED HELP PLANNING A RIDE?</p>
+        <h2>Let's get you <em>moving.</em></h2>
+        <p>Have a question or a special request? Contact us directly or send a quick message.</p>
+        <div class="contact-cards">
+          <a class="js-phone-link" href="tel:8610940470">
+            <span>☎</span>
+            <small>CALL US</small>
+            <b class="js-phone-text">8610940470</b>
+          </a>
+          <a class="js-email-link" href="mailto:monish23501486@gmail.com">
+            <span>✉</span>
+            <small>EMAIL US</small>
+            <b class="js-email-text">monish23501486@gmail.com</b>
+          </a>
+        </div>
+      </div>
+
+      <form id="enquiryForm" class="enquiry-form">
+        <h3>Send a quick enquiry</h3>
+        <label>
+          Your name
+          <input name="name" autocomplete="name" placeholder="Enter your name" required minlength="2">
+        </label>
+        <label>
+          Phone number
+          <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your mobile number" required
+            pattern="[0-9+\-\s]{8,18}">
+        </label>
+        <label>
+          Email (optional)
+          <input name="email" type="email" autocomplete="email" placeholder="you@example.com">
+        </label>
+        <label>
+          Message
+          <textarea name="message" rows="3" placeholder="Ask about routes, packages or custom timings" required
+            minlength="3"></textarea>
+        </label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off">
+        <button class="btn btn-yellow" type="submit">Send enquiry →</button>
+        <p class="form-message" id="enquiryMessage" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-about">
+        <a class="brand footer-brand" href="#home">
+          <span class="brand-icon">M</span>
+          <span><span class="js-brand-first">MONISH</span> <b class="js-brand-last">CABS</b><small>YOUR RIDE, YOUR
+              WAY</small></span>
+        </a>
+        <h3>About Monish Cabs</h3>
+        <p>Monish Cabs is a growing taxi and cab booking service focused on convenient local rides, outstation journeys
+          and airport transfers. Our goal is to make planning your next ride simple and straightforward.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#fleet">Our Fleet</a>
+        <a href="#booking">Book a Ride</a>
+        <a href="#track">Track Ride</a>
+        <a href="/login">Customer Login</a>
+        <a href="/register">Register</a>
+        <a href="/admin">Admin Portal</a>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <a class="js-phone-link" href="tel:8610940470"><span class="js-phone-text">8610940470</span></a>
+        <a class="js-email-link" href="mailto:monish23501486@gmail.com"><span
+            class="js-email-text">monish23501486@gmail.com</span></a>
+      </div>
+      <div>
+        <h3>Booking Hours</h3>
+        <p>Booking requests can be sent online anytime. Trip availability is confirmed by phone.</p>
+        <a href="#booking">Request a booking ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> <span class="js-business-name">Monish Cabs</span>. All rights reserved.</span>
+      <span>Made for smoother journeys.</span>
+    </div>
+  </footer>
+
+  <nav class="mobile-bar" aria-label="Mobile quick actions">
+    <a href="#booking" class="mobile-bar-primary">Book Ride</a>
+    <a href="#track">Track</a>
+    <a class="js-phone-link" href="tel:8610940470">☎ Call</a>
+  </nav>
+
+  <div class="install-modal" id="installModal" hidden role="dialog" aria-modal="true"
+    aria-labelledby="installModalTitle">
+    <div class="install-dialog">
+      <button type="button" class="install-close" id="closeInstallModal" aria-label="Close">✕</button>
+      <p class="eyebrow">INSTALL APP</p>
+      <h3 id="installModalTitle">Get Monish Cabs on your phone</h3>
+      <p class="install-lead">Install Monish Cabs directly onto your home screen for one-tap ride booking—no app store
+        needed.</p>
+      <ol class="install-steps">
+        <li><strong>Android (Chrome):</strong> Tap the <b>⋮</b> menu in the top-right corner, then tap <b>Add to Home
+            screen</b> or <b>Install app</b>.</li>
+        <li><strong>iPhone (Safari):</strong> Tap the <b>Share</b> button at the bottom, then tap <b>Add to Home
+            Screen</b>.</li>
+      </ol>
+      <div class="install-actions">
+        <button type="button" class="btn btn-yellow" id="copyAppLinkBtn">Copy Website Link</button>
+        <button type="button" class="receipt-copy" id="doneInstallBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+
+</html>

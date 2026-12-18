@@ -1,0 +1,17 @@
+{
+  "name": "Monish Cabs",
+  "short_name": "Monish Cabs",
+  "description": "Book local, outstation and airport cab rides with Monish Cabs.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#171a1c",
+  "theme_color": "#ffc928",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
